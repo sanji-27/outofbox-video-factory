@@ -1,0 +1,51 @@
+{
+  "name": "outofbox_day3_diamond_crutch",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "transition": 0.5,
+  "caption": "“I cannot live without you.” 🩼💎\n\nThat is no different from saying: “I cannot walk without a crutch.”\n\nIf the crutch is diamond-encrusted, you fall in love with the crutch itself—and refuse to walk free.\n\nIn the name of love, don’t make yourself helpless and incomplete.\n\nReal love flows from wholeness, not from leaning.\n\n👇 Are you in love, or leaning on a diamond-encrusted crutch?\n\nComment FREE if you choose wholeness.\n\n#OutOfTheBox #Sadhguru #Love #Consciousness #Awakening #MindsetShift #InnerFreedom",
+  "scenes": [
+    {
+      "prompt": "Pixar style 3D animated film still, young Indian woman with big expressive eyes and dark hair, dark coat, leaning heavily on a giant diamond-encrusted crutch with huge faceted crystal on top, golden chains binding her wrist to the crutch, cold blue-purple rainy night, wet reflective floor, cinematic vertical 9:16, warm rim light, 8k",
+      "vo": "When I say I cannot live without you...",
+      "text": "“I cannot live without you…”",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Pixar style extreme close-up of giant diamond-encrusted crutch handle, glowing amber cracks inside crystal, golden chain wrapped tight, dark cosmic bokeh, cold blue and warm orange contrast, cinematic vertical 9:16, 8k",
+      "vo": "It is no different from saying: I cannot walk without a crutch.",
+      "text": "…is the same as “I cannot walk without a crutch.”",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Pixar style 3D animated scene, young Indian woman trying to stand up from the diamond crutch, crystal cracking with bright golden light, chains snapping apart, dramatic cold blue turning warm, rain, wet floor reflection, cinematic vertical 9:16, 8k",
+      "vo": "A diamond-encrusted crutch is still just a crutch.",
+      "text": "A diamond-encrusted crutch is still a crutch.",
+      "dur": 4.5,
+      "zoom": "out"
+    },
+    {
+      "prompt": "Pixar style 3D animated film still, diamond crutch shattering into glowing pink and gold petals floating in air, young woman standing free with warm golden light in her chest, dark cosmic sky, soft bloom, emotional awakening, cinematic vertical 9:16, 8k",
+      "vo": "You fall in love with your dependency and refuse to walk free.",
+      "text": "You fall in love with your dependency…",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Pixar style 3D animated scene, young Indian woman standing alone in soft golden core light, dark coat, glowing petals around her, calm face, wet reflective ground, warm rim light, cold dark background, cinematic vertical 9:16, 8k",
+      "vo": "In the name of love, you made yourself helpless and incomplete.",
+      "text": "Don’t make yourself helpless in the name of love.",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Pixar style wide cinematic shot, tiny silhouette of young woman standing free on water cliff under giant glowing planet and nebula sky, floating diamond petals orbiting, warm gold and deep blue palette, epic peaceful ending, vertical 9:16, 8k",
+      "vo": "Drop the crutch. Stand on your own being.",
+      "text": "OUT OF THE BOX\\NThink differently. Question everything. Expand.",
+      "dur": 4.5,
+      "zoom": "out"
+    }
+  ]
+}
