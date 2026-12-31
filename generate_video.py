@@ -93,7 +93,7 @@ for i in range(1,n):
     fc.append(f"[{vp}][{i}:v]xfade=transition=fade:duration={xf}:offset={offsets[i]}[v{i}]")
     vp=f"v{i}"
 fc.append(f"[{vp}]ass={OUT}/subs.ass,format=yuv420p[vout]")
-ai=1+n
+ai=n
 fc.append(f"[{ai}:a]volume=0.85[bg]")
 for i in range(n):
     ms=int(offsets[i]*1000)
