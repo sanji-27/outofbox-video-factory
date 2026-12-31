@@ -1,0 +1,51 @@
+{
+  "name": "outofbox_newyear_awakening",
+  "voice": "en-IN-PrabhatNeural",
+  "rate": "-8%",
+  "transition": 0.5,
+  "caption": "A new date is not a new life. 🌌\n\nThe planet simply turned. Nothing changed except the number on a calendar.\n\nIf you carry the same mind into this year, you will repeat the same patterns.\n\nYou don’t need another resolution. You need a revolution in awareness.\n\nThe real new year begins the moment you become conscious—when you stop reacting and start creating consciously.\n\nEvery breath is a new beginning.\n\n👇 What are you ready to unlearn this year?\n\nComment SHIFT if you choose consciousness over resolutions.\n\n#OutOfTheBox #NewYear #Sadhguru #Consciousness #Awakening #MindsetShift #WorldTruths #InnerFreedom #2027",
+  "scenes": [
+    {
+      "prompt": "Cinematic 3D dark scene, giant old clock striking midnight in rain, blurred crowd celebrating in cold blue shadows, empty champagne glasses on wet floor, moody atmosphere, vertical 9:16, volumetric light, 8k",
+      "vo": "The world celebrates the new year with noise and forgotten promises.",
+      "text": "A new date is not a new life.",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Cinematic cosmic shot, Earth slowly rotating in deep dark space with golden sun rim light, ancient stone circle monolith beneath starry nebula sky, silent vast universe, vertical 9:16, unreal engine 5, 8k",
+      "vo": "The planet simply turned. A new date does not change your life.",
+      "text": "The planet just turned. You must turn inward.",
+      "dur": 4.5,
+      "zoom": "out"
+    },
+    {
+      "prompt": "Dark surreal 3D art, hooded figure standing inside a giant maze of mirrors and clocks, reflection showing the same trapped face, cold cyan and deep purple lighting, wet reflective floor, cinematic vertical 9:16, 8k",
+      "vo": "If you carry the same mind, you will repeat the same patterns.",
+      "text": "Same mind. Same pattern. Same life.",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Cinematic 3D cosmic scene, black obsidian mask shattering into glowing golden dust and light particles in slow motion, warm golden core emerging from darkness, deep nebula background, vertical 9:16, 8k",
+      "vo": "You do not need a resolution. You need a revolution in awareness.",
+      "text": "Don’t make a resolution. Make a shift.",
+      "dur": 4.5,
+      "zoom": "in"
+    },
+    {
+      "prompt": "Cinematic 3D spiritual shot, silhouette of a person sitting in deep stillness under a giant ancient tree, galaxies and golden stars swirling in the sky above, warm golden light glowing in chest, peaceful, vertical 9:16, 8k",
+      "vo": "The real new year begins the moment you become conscious.",
+      "text": "Every breath is a new year.",
+      "dur": 4.5,
+      "zoom": "out"
+    },
+    {
+      "prompt": "Epic cinematic wide shot, lone silhouetted figure walking toward a glowing golden horizon on reflective water, floating golden dust particles, deep cosmic starry sky, sense of freedom and conscious creation, vertical 9:16, 8k",
+      "vo": "Every breath is a new beginning. Step out. Create consciously.",
+      "text": "OUT OF THE BOX\nThink differently. Question everything. Expand.",
+      "dur": 4.5,
+      "zoom": "in"
+    }
+  ]
+}
