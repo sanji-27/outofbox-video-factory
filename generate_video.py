@@ -1,32 +1,28 @@
-import os, sys, json, time, math, wave, subprocess, urllib.parse, asyncio, requests, numpy as np, edge_tts
+import os, sys, json, time, wave, subprocess, urllib.parse, requests, numpy as np
+from gtts import gTTS
 
 OUT="out"
 os.makedirs(OUT+"/tmp", exist_ok=True)
 cfg=json.load(open(sys.argv[1]))
 scenes=cfg["scenes"]
-voice=cfg.get("voice","en-IN-PrabhatNeural")
-rate=cfg.get("rate","-8%")
 xf=float(cfg.get("transition",0.5))
 FPS=30
 n=len(scenes)
 
 def dl_image(prompt, path, seed):
     q=urllib.parse.quote(prompt, safe='')
-    url=f"https://image.pollinations.ai/prompt/{q}?width=1080&height=1920&model=flux&nologo=true&seed={seed}"
-    for a in range(6):
+    url=f"https://image.pollinations.ai/prompt/{q}?width=1080&height=1920&nologo=true&seed={seed}"
+    for a in range(10):
         try:
             r=requests.get(url, timeout=120)
             if r.status_code==200 and len(r.content)>20000:
-                open(path,"wb").write(r.content); print("img ok", path); return
-            print("img retry", r.status_code, len(r.content))
+                open(path,"wb").write(r.content)
+                print("img ok", path)
+                return
         except Exception as e:
             print("img err", e)
-        time.sleep(6)
+        time.sleep(5)
     raise RuntimeError("image failed: "+path)
-
-async def tts(text, path):
-    c=edge_tts.Communicate(text, voice, rate=rate)
-    await c.save(path)
 
 durs=[float(s.get("dur",4.5)) for s in scenes]
 offsets=[0.0]
@@ -38,19 +34,16 @@ for i,s in enumerate(scenes):
     img=f"{OUT}/tmp/scene_{i}.png"
     mp3=f"{OUT}/tmp/vo_{i}.mp3"
     dl_image(s["prompt"], img, 100+i*7)
-    asyncio.run(tts(s["vo"], mp3))
+    tts=gTTS(text=s["vo"], lang="en", slow=False)
+    tts.save(mp3)
     N=int(round(durs[i]*FPS))
-    if s.get("zoom","in")=="in":
-        z=f"1.0+0.16*on/{N}"
-    else:
-        z=f"1.16-0.16*on/{N}"
+    z="1.0+0.16*on/%d"%N if s.get("zoom","in")=="in" else "1.16-0.16*on/%d"%N
     vf=(f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
         f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={N}:s=1080x1920:fps={FPS},"
         f"eq=contrast=1.08:saturation=1.08:brightness=0.005,vignette=PI/6,noise=alls=3:allf=t,format=yuv420p")
     subprocess.run(["ffmpeg","-nostdin","-y","-i",img,"-vf",vf,"-frames:v",str(N),
                     "-c:v","libx264","-preset","veryfast","-crf","18","-an",
                     f"{OUT}/tmp/sc_{i}.mp4"], check=True)
-    print("scene ok", i)
 
 def ts(s):
     h=int(s//3600); m=int((s%3600)//60); sec=s%60
@@ -59,7 +52,7 @@ def ts(s):
 ass=["[Script Info]","ScriptType: v4.00+","PlayResX: 1080","PlayResY: 1920","WrapStyle: 0","",
      "[V4+ Styles]",
      "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-     "Style: Main,Cinzel,58,&H00F2EFE9,&H00F2EFE9,&H80000000,&H00000000,0,0,0,0,100,100,1.5,0,1,0,2,5,80,80,0,1",
+     "Style: Main,DejaVu Serif,58,&H00F2EFE9,&H00F2EFE9,&H80000000,&H00000000,0,0,0,0,100,100,1.5,0,1,0,2,5,80,80,0,1",
      "", "[Events]",
      "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 for i,s in enumerate(scenes):
