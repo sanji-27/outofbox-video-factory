@@ -31,11 +31,13 @@ for i in range(1,n):
 total=offsets[-1]+durs[-1]
 
 for i,s in enumerate(scenes):
-    img=f"{OUT}/tmp/scene_{i}.png"
     mp3=f"{OUT}/tmp/vo_{i}.mp3"
+    gTTS(text=s["vo"], lang="en", slow=False).save(mp3)
+    if os.environ.get("USE_3D")=="1" and os.path.exists(f"{OUT}/tmp/sc_{i}.mp4"):
+        print("using 3D scene", i)
+        continue
+    img=f"{OUT}/tmp/scene_{i}.png"
     dl_image(s["prompt"], img, 100+i*7)
-    tts=gTTS(text=s["vo"], lang="en", slow=False)
-    tts.save(mp3)
     N=int(round(durs[i]*FPS))
     z="1.0+0.16*on/%d"%N if s.get("zoom","in")=="in" else "1.16-0.16*on/%d"%N
     vf=(f"scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,"
@@ -44,7 +46,6 @@ for i,s in enumerate(scenes):
     subprocess.run(["ffmpeg","-nostdin","-y","-i",img,"-vf",vf,"-frames:v",str(N),
                     "-c:v","libx264","-preset","veryfast","-crf","18","-an",
                     f"{OUT}/tmp/sc_{i}.mp4"], check=True)
-
 def ts(s):
     h=int(s//3600); m=int((s%3600)//60); sec=s%60
     return f"{h}:{m:02d}:{sec:05.2f}"
