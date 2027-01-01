@@ -6,6 +6,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      STORY: stories/day3_love.json
     steps:
       - uses: actions/checkout@v4
 
@@ -13,10 +15,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FFmpeg + fonts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg + fonts + Chrome deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fontconfig
+          sudo apt-get install -y ffmpeg fontconfig libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2
           mkdir -p ~/.fonts
           curl -sL "https://github.com/google/fonts/raw/main/ofl/cinzel/Cinzel%5Bwght%5D.ttf" -o ~/.fonts/Cinzel.ttf || true
           fc-cache -f
@@ -24,13 +30,23 @@ jobs:
       - name: Install Python deps
         run: pip install -r requirements.txt
 
-      - name: Generate New Year video
-        run: python3 generate_video.py stories/newyear_awakening.json
+      - name: Install Node deps
+        run: |
+          npm init -y
+          npm install puppeteer
+
+      - name: Render 3D animated scenes
+        run: node render3d.mjs "$STORY"
+
+      - name: Generate voiceover, subtitles, music and final MP4
+        env:
+          USE_3D: "1"
+        run: python3 generate_video.py "$STORY"
 
       - name: Upload video + caption
         uses: actions/upload-artifact@v4
         with:
-          name: outofbox-newyear-video
+          name: outofbox-3d-animated-video
           path: |
             out/*.mp4
             out/caption.txt
